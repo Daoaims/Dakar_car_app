@@ -1,12 +1,18 @@
 """Apparence : page d'accueil (orange) et widgets du dashboard (vert sarcelle)."""
+import base64
+from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
 ORANGE, TEAL, RED, GOLD, DARK = "#FF6A13", "#2FA88F", "#CF5B4E", "#C9A441", "#2B3A42"
 
+BG = base64.b64encode((Path(__file__).parent / "assets" / "background.png").read_bytes()).decode()
+
 CSS = f"""<style>
+.stApp{{background:url("data:image/png;base64,{BG}") center/cover fixed}}
+header[data-testid="stHeader"]{{background:transparent}}
 .hero{{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;
- padding:3rem;background:linear-gradient(120deg,#fff,#f3f3f3);border-bottom:10px solid {ORANGE};color:#111}}
+ padding:3rem;background:rgba(255,255,255,.65);border-bottom:10px solid {ORANGE};color:#111}}
 .hero .big{{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1}}
 .orange{{color:{ORANGE}}} .outline{{color:#fff;-webkit-text-stroke:2px #222}}
 .tag{{background:{ORANGE};color:#fff;padding:3px 10px;border-radius:4px;font-size:.75rem;font-weight:700}}

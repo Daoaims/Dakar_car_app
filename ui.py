@@ -8,7 +8,13 @@ ORANGE, TEAL, RED, GOLD, DARK = "#FF6A13", "#2FA88F", "#CF5B4E", "#C9A441", "#2B
 
 BG = base64.b64encode((Path(__file__).parent / "assets" / "background.png").read_bytes()).decode()
 
+FONT = "'Times New Roman', Times, serif"
+
 CSS = f"""<style>
+html{{font-size:20px}}
+.stApp,.stApp p,.stApp li,.stApp label,.stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp h5,.stApp button,
+.stApp input,.stApp textarea,.stApp [data-baseweb],.stApp [data-testid="stMarkdownContainer"],
+.hero,.hero *,.bar{{font-family:{FONT} !important}}
 .stApp{{background:url("data:image/png;base64,{BG}") center/cover fixed}}
 header[data-testid="stHeader"]{{background:transparent}}
 .hero{{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;
@@ -29,10 +35,10 @@ HERO = """<div class="hero">
 <p>Car listings from Dakar-Auto and Gaaraas, collected and cleaned.</p></div>
 <div class="ball"></div></div>"""
 
-def card(fig, title, height=260):
-    fig.update_layout(title=dict(text=title.upper(), font=dict(size=13, color=DARK)), height=height,
+def card(fig, title, height=300):
+    fig.update_layout(title=dict(text=title.upper(), font=dict(size=17, color=DARK)), height=height,
                       margin=dict(l=10, r=10, t=45, b=10), paper_bgcolor="#E4E9E9",
-                      plot_bgcolor="#E4E9E9", font_color=DARK, legend=dict(orientation="h"))
+                      plot_bgcolor="#E4E9E9", font=dict(family="Times New Roman", size=15, color=DARK), legend=dict(orientation="h"))
     st.plotly_chart(fig, theme=None)
 
 def bars(series, title):
@@ -53,6 +59,6 @@ def gauge(value, title):
 def spark(series, value, title):
     fig = go.Figure(go.Scatter(x=series.index, y=series.values, fill="tozeroy", line_color=TEAL))
     fig.add_annotation(text=f"<b>{value}</b>", xref="paper", yref="paper", x=.5, y=1, showarrow=False,
-                       font_size=28, bgcolor="white")
+                       font_size=34, bgcolor="white")
     fig.update_yaxes(visible=False)
     card(fig, title)

@@ -5,22 +5,22 @@ from cleaning import clean
 from database import init_db, read_table, save
 
 # >>> A REMPLACER par les liens de vos deux formulaires <<<
-KOBO_URL = "https://ee.kobotoolbox.org/x/W0divRRN"
-GOOGLE_URL = "https://forms.gle/jx1SD8ZhWaTTKcXMA"
+KOBO_URL = "https://REMPLACER-LIEN-KOBO"
+GOOGLE_URL = "https://REMPLACER-LIEN-GOOGLE-FORM"
 
 SOURCES = {"Dakar-Auto": "dakar_auto", "Gaaraas": "gaaraas"}
 
 st.set_page_config(page_title="Senegal Car Data", page_icon="🚗", layout="wide")
 init_db()
 st.markdown(ui.CSS, unsafe_allow_html=True)
-PAGES = ["Home", "Scrape data", "Download raw data", "Dashboard", "Evaluate the app"]
+PAGES = ["Home", "User guide", "Scrape data", "Download raw data", "Dashboard", "Evaluate the app"]
 
 def go_to(page):
     st.session_state.menu = page
 
 st.session_state.setdefault("menu", "Home")
 st.session_state.menu = st.session_state.menu or "Home"
-logo, nav = st.columns([1, 3])
+logo, nav = st.columns([1, 4])
 logo.markdown("### 🚗 Car**Data**")
 nav.segmented_control("Menu", PAGES, key="menu", label_visibility="collapsed")
 menu = st.session_state.menu or "Home"
@@ -28,8 +28,50 @@ menu = st.session_state.menu or "Home"
 if menu == "Home":
     st.markdown(ui.HERO, unsafe_allow_html=True)
     st.write("")
-    for col, page, icon in zip(st.columns(4), PAGES[1:], ["🔎", "⬇️", "📊", "📝"]):
+    for col, page, icon in zip(st.columns(5), PAGES[1:], ["📖", "🔎", "⬇️", "📊", "📝"]):
         col.button(f"{icon} {page}", on_click=go_to, args=(page,), type="primary", width="stretch")
+
+elif menu == "User guide":
+    st.header("User guide")
+    st.write("This application collects car listings in Senegal from two websites, "
+             "Dakar-Auto and Gaaraas, and lets you explore them. Use the menu at the top to move between pages.")
+    with st.expander("How the application works", expanded=True):
+        st.markdown("""
+1. **Collection.** Selenium opens each website page by page and reads every listing (brand, model, year, price, mileage...).
+2. **Cleaning.** Texts such as "5 500 000 F CFA" become numbers, impossible values are removed and duplicates are deleted.
+3. **Storage.** The clean data is stored in a SQL database with one table per source (`dakar_auto` and `gaaraas`).
+4. **Display.** The dashboard reads the database, so every new scraping is added to it automatically.
+""")
+    with st.expander("Scrape data"):
+        st.markdown("""
+1. Choose the **source** (Dakar-Auto or Gaaraas).
+2. Enter the **first page** and the **number of pages** to scrape.
+3. Click **Start scraping** and wait for the progress bar to finish.
+4. The new listings are shown in a table, saved in the database and available as a CSV file.
+
+*Tip: start with 1 or 2 pages. Each page takes a few seconds, and a website may be temporarily unavailable.*
+""")
+    with st.expander("Download raw data"):
+        st.write("Download the raw, uncleaned files collected with the Web Scraper Chrome extension, one per source. "
+                 "They are given as collected, with duplicates and original formats.")
+    with st.expander("Dashboard"):
+        st.markdown("""
+Choose a **source**, then optionally filter by **brand**. All widgets update together.
+- **Top 10 brands**: the most frequent brands.
+- **Price and listings by year**: median price (green) and number of listings (red) per year of the car.
+- **Automatic gearbox**: percentage of automatic cars.
+- **Total listings, median price, median mileage**: key figures with their evolution by year.
+- **Gearbox and fuel type (or region)**: distribution of listings.
+- **See the data**: the table behind the charts.
+""")
+    with st.expander("Evaluate the app"):
+        st.write("Give us your feedback with the Kobo form or the Google form. It takes about 5 to 10 minutes.")
+    with st.expander("Good to know"):
+        st.markdown("""
+- Prices are in **F CFA** and mileage in **km**.
+- Empty values mean the information was missing or invalid in the listing.
+- The database is rebuilt when the application restarts; download your scraped data if you want to keep it.
+""")
 
 elif menu == "Scrape data":
     name = st.selectbox("Source", SOURCES)

@@ -5,8 +5,8 @@ from cleaning import clean
 from database import init_db, read_table, save
 
 # >>> A REMPLACER par les liens de vos deux formulaires <<<
-KOBO_URL = "https://REMPLACER-LIEN-KOBO"
-GOOGLE_URL = "https://REMPLACER-LIEN-GOOGLE-FORM"
+KOBO_URL = "https://ee.kobotoolbox.org/x/W0divRRN"
+GOOGLE_URL = "https://forms.gle/jx1SD8ZhWaTTKcXMA"
 
 SOURCES = {"Dakar-Auto": "dakar_auto", "Gaaraas": "gaaraas"}
 

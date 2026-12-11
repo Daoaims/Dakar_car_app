@@ -64,3 +64,10 @@ def spark(series, value, title):
                        font_size=34, bgcolor="white")
     fig.update_yaxes(visible=False)
     card(fig, title)
+
+def pie(series, title):
+    colors = [TEAL, ORANGE, RED, GOLD, DARK, "#7FC8B8", "#9AA9AE"]
+    fig = go.Figure(go.Pie(labels=series.index.astype(str), values=series.values, hole=0,
+                           marker=dict(colors=colors), textinfo="percent", sort=True))
+    fig.update_layout(legend=dict(orientation="v", x=1.02, y=.5))
+    card(fig, title)

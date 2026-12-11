@@ -141,7 +141,11 @@ elif menu == "Dashboard":
     with left:
         ui.bars(df[gearbox].value_counts(), "Gearbox")
     with right:
-        ui.bars(df[extra].value_counts().head(10), extra.replace("_", " "))
+        counts = df[extra].value_counts().head(10)
+        if extra == "fuel_type":
+            ui.pie(counts, "Fuel type")     # camembert
+        else:
+            ui.bars(counts, extra.replace("_", " "))
     with st.expander("See the data"):
         st.dataframe(df.head(500))
         st.caption(f"First 500 rows out of {len(df):,}.")

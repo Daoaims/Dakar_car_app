@@ -11,7 +11,15 @@ GOOGLE_URL = "https://REMPLACER-LIEN-GOOGLE-FORM"
 SOURCES = {"Dakar-Auto": "dakar_auto", "Gaaraas": "gaaraas"}
 
 st.set_page_config(page_title="Senegal Car Data", page_icon="🚗", layout="wide")
-init_db()
+@st.cache_resource
+def start():
+    init_db()          # une seule fois par démarrage, pas à chaque clic
+
+@st.cache_data(show_spinner=False)
+def load(table):
+    return read_table(table)    # lecture de la base mise en cache
+
+start()
 st.markdown(ui.CSS, unsafe_allow_html=True)
 PAGES = ["Home", "User guide", "Scrape data", "Download raw data", "Dashboard", "Evaluate the app"]
 
@@ -88,6 +96,7 @@ elif menu == "Scrape data":
                 st.warning("No data found (site unavailable, blocked or changed).")
             else:
                 save(df, SOURCES[name])
+                load.clear()   # le dashboard relira les nouvelles données
                 st.success(f"{len(df)} listings scraped and saved to the database.")
                 st.dataframe(df)
                 st.download_button("Download CSV", df.to_csv(index=False), f"{SOURCES[name]}_scraped.csv")
@@ -101,7 +110,7 @@ elif menu == "Download raw data":
 elif menu == "Dashboard":
     st.markdown('<div class="bar">WIDGETS</div>', unsafe_allow_html=True)
     name = st.selectbox("Source", SOURCES)
-    df = read_table(SOURCES[name])
+    df = load(SOURCES[name])
     if df.empty:
         st.info("No cleaned data yet for this source.")
         st.stop()
@@ -134,7 +143,8 @@ elif menu == "Dashboard":
     with right:
         ui.bars(df[extra].value_counts().head(10), extra.replace("_", " "))
     with st.expander("See the data"):
-        st.dataframe(df)
+        st.dataframe(df.head(500))
+        st.caption(f"First 500 rows out of {len(df):,}.")
 
 else:
     st.write("Please give us your feedback using one of these forms.")

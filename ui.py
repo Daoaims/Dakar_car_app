@@ -35,10 +35,12 @@ HERO = """<div class="hero">
 <p>Car listings from Dakar-Auto and Gaaraas, collected and cleaned.</p></div>
 <div class="ball"></div></div>"""
 
-def card(fig, title, height=300):
+def card(fig, title, height=330):
     fig.update_layout(title=dict(text=title.upper(), font=dict(size=17, color=DARK)), height=height,
-                      margin=dict(l=10, r=10, t=45, b=10), paper_bgcolor="#E4E9E9",
+                      margin=dict(l=70, r=40, t=60, b=70), paper_bgcolor="#E4E9E9",
                       plot_bgcolor="#E4E9E9", font=dict(family="Times New Roman", size=15, color=DARK), legend=dict(orientation="h"))
+    fig.update_xaxes(automargin=True, title_standoff=10)
+    fig.update_yaxes(automargin=True, title_standoff=10)
     st.plotly_chart(fig, theme=None)
 
 def bars(series, title):
